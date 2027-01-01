@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-DENON 卡座音乐播放器 · EXE 启动器
+磁带机 Cassette Deck · EXE 启动器
 
 存在的唯一理由：杜绝「双击闪退」。
-  - 任何异常都打印完整 traceback，并写到 EXE 旁的 denon-player.log；
+  - 任何异常都打印完整 traceback，并写到 EXE 旁的 cassette-deck.log；
   - 出错或提前退出时把控制台窗口留住，让用户看得见原因；
   - 只有用户主动停止服务（Ctrl+C / 关闭窗口）才静默退出。
 
@@ -16,7 +16,7 @@ import tempfile
 import datetime
 import traceback
 
-APP_NAME = "DENON Cassette Deck Player"
+APP_NAME = "磁带机 Cassette Deck"
 
 
 def app_dir():
@@ -26,13 +26,13 @@ def app_dir():
 
 
 def _log_path():
-    p = os.path.join(app_dir(), "denon-player.log")
+    p = os.path.join(app_dir(), "cassette-deck.log")
     try:                       # EXE 放在只读目录（如 Program Files）时退到临时目录
         with open(p, "a", encoding="utf-8"):
             pass
         return p
     except Exception:
-        return os.path.join(tempfile.gettempdir(), "denon-player.log")
+        return os.path.join(tempfile.gettempdir(), "cassette-deck.log")
 
 
 LOG_FILE = _log_path()
@@ -96,13 +96,13 @@ def main():
         return 0
     except SystemExit as e:
         log("SystemExit: %r" % (e,))
-        hold("程序提前退出", ["错误详情已写入 denon-player.log"], wait_input=True)
+        hold("程序提前退出", ["错误详情已写入 cassette-deck.log"], wait_input=True)
         return 1
     except BaseException:
         tb = traceback.format_exc()
         log("启动失败！\n" + tb)
         print(tb, flush=True)
-        hold("启动失败", ["完整错误已写入 denon-player.log", "把这个文件发给开发者即可定位"],
+        hold("启动失败", ["完整错误已写入 cassette-deck.log", "把这个文件发给开发者即可定位"],
              wait_input=True)
         return 1
 

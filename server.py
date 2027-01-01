@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DENON 卡座风格音乐播放器 - 本地服务端
+磁带机 Cassette Deck 卡座风格音乐播放器 - 本地服务端
 仅使用 Python 标准库。负责：全盘音乐扫描 / 标签解析 / HTTP Range 流式播放 / 可选 ffmpeg 转码。
 
 启动： python server.py   或双击 start.bat
@@ -51,7 +51,7 @@ DATA = os.path.join(ROOT, "data")
 CACHE = os.path.join(ROOT, "cache")
 INDEX_FILE = os.path.join(DATA, "index.json")
 CONFIG_FILE = os.path.join(DATA, "config.json")
-PORT_START = 8765
+PORT_START = int(os.environ.get("CD_PORT_START", "8765") or "8765")
 
 for d in (DATA, CACHE):
     os.makedirs(d, exist_ok=True)
@@ -1522,6 +1522,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def open_browser(url):
     """优先以 Edge/Chrome 应用模式打开：无标签栏、无地址栏，像独立桌面程序。"""
+    if os.environ.get("CD_NO_BROWSER") == "1":   # 自动化测试/静默模式不弹窗
+        return
     candidates = [
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
         r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
@@ -1563,7 +1565,7 @@ def main():
     except Exception:
         pass
     print("=" * 62)
-    print("  DENON 卡座音乐播放器  |  本地服务")
+    print("  磁带机 Cassette Deck  |  本地服务")
     print("=" * 62)
     print(f"  已索引音乐: {len(LIB)} 首")
     port = PORT_START

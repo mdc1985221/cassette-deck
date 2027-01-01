@@ -1,4 +1,4 @@
-/* DENON 卡座音乐播放器 · 交互逻辑 */
+/* 磁带机 Cassette Deck 卡座音乐播放器 · 交互逻辑 */
 "use strict";
 
 const $ = (s) => document.querySelector(s);
@@ -1231,13 +1231,14 @@ function bindEvents() {
 
 /* ------------------------------------------------------------ 启动 */
 async function init() {
-  // #demo 仅用于无头截图 / 机构自检：模拟带头走带，不加载音频
-  if (location.hash === "#demo") {
+  // #demo 仅用于无头截图 / 机构自检：模拟带头走带，不加载音频；支持逗号组合如 #demo,library 直达面板
+  const hashParts = location.hash.replace(/^#/, "").split(",");
+  if (hashParts.includes("demo")) {
     state.mech.demo = true; state.playing = true; state.bypass = true;
     state.mech.p = 0.28;             // 截图时卷径差异可见：左满右空
     document.body.classList.add("playing");
   }
-  state.bypass = localStorage.getItem("dn_bypass") === "1" || (location.hash === "#demo");
+  state.bypass = localStorage.getItem("dn_bypass") === "1" || hashParts.includes("demo");
   state.rg = localStorage.getItem("dn_rg") === "1";
   state.quality = localStorage.getItem("dn_quality") || "lossless";
   $("#bypassToggle").checked = state.bypass;
@@ -1272,6 +1273,9 @@ async function init() {
   meterLoop();
   await loadConfig();
   await loadTracks();
+  if (hashParts.includes("library")) openDrawer("library");
+  if (hashParts.includes("settings")) openDrawer("settings");
+  if (hashParts.includes("options")) openDrawer("options");
   pollStatus();
 }
 init();

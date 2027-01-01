@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul 2>nul
-title Build DENON-Player.exe
+title Build Cassette-Deck.exe
 cd /d "%~dp0"
 
 set "PYI=C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Scripts\pyinstaller.exe"
@@ -13,10 +13,10 @@ if not exist "%PYI%" (
 )
 
 echo.
-echo   Building DENON-Player.exe (onefile, console) ...
+echo   Building Cassette-Deck.exe (onefile, console) ...
 echo.
 
-"%PYI%" --onefile --console --clean --noconfirm --name DENON-Player --icon "%~dp0denon.ico" --add-data "static;static" --add-binary "%~dp0bin\ffmpeg.exe;bin" --exclude-module tkinter --exclude-module matplotlib --exclude-module numpy --exclude-module PIL --exclude-module PyQt5 --exclude-module PySide6 --distpath dist --workpath build --specpath . launcher.py
+"%PYI%" --onefile --console --clean --noconfirm --name Cassette-Deck --icon "%~dp0cassette.ico" --add-data "static;static" --add-binary "%~dp0bin\ffmpeg.exe;bin" --exclude-module tkinter --exclude-module matplotlib --exclude-module numpy --exclude-module PIL --exclude-module PyQt5 --exclude-module PySide6 --distpath dist --workpath build --specpath . launcher.py
 
 if errorlevel 1 (
   echo.
@@ -25,11 +25,12 @@ if errorlevel 1 (
   exit /b 1
 )
 
-copy /Y "dist\DENON-Player.exe" "DENON-Player.exe" >nul
+copy /Y "dist\Cassette-Deck.exe" "Cassette-Deck.exe" >nul
 echo.
-echo   Done: %~dp0DENON-Player.exe
-echo   ffmpeg.exe is now embedded (_MEIPASS\bin); bin\ffmpeg.exe beside the EXE
+echo   Done: %~dp0Cassette-Deck.exe
+echo   ffmpeg.exe is embedded (_MEIPASS\bin); bin\ffmpeg.exe beside the EXE
 echo   is optional and takes priority when present.
 echo   static\ is embedded too; data\ and cache\ are created beside the EXE.
+echo   Log file: cassette-deck.log
 echo.
 pause

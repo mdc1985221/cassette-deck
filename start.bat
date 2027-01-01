@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul 2>nul
-title DENON Cassette Deck Music Player
+title Cassette Deck - 磁带机
 cd /d "%~dp0"
 where python >nul 2>nul
 if errorlevel 1 (
@@ -11,7 +11,7 @@ if errorlevel 1 (
 )
 echo.
 echo   ============================================================
-echo    DENON Cassette Deck  /  Local Music Player
+echo    磁带机 / Cassette Deck  -  Local Music Player
 echo    Service: http://127.0.0.1:8765
 echo    The browser will open automatically. Close this window
 echo    to stop the service.

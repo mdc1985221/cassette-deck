@@ -1,4 +1,6 @@
-# MUSIC 卡座风格本地音乐播放器
+# 磁带机 · Cassette Deck（卡座风格本地音乐播放器）
+
+开源地址：https://github.com/mdc1985221/cassette-deck （原仓库名 `music-player` 已由 GitHub 设置旧链接自动重定向至新名）
 
 一台复古卡座造型的本地音乐播放器：**不用手动添加歌曲，双击打开就自动扫描电脑里所有音乐**，点一下就能听。
 
@@ -66,22 +68,23 @@
 
 | 文件 | 说明 |
 |---|---|
-| `DENON-Player.exe` | 可直接运行的 Windows 64 位程序（内嵌 ffmpeg 与界面资源） |
+| `Cassette-Deck.exe` | 可直接运行的 Windows 64 位程序（内嵌 ffmpeg 与界面资源） |
 | `server.py` | 纯 Python 标准库本地 HTTP 服务、扫描、解码与缓存逻辑 |
 | `launcher.py` | EXE 启动器，异常写日志并防止闪退 |
 | `static/` | 界面（index.html / style.css / app.js） |
 | `screenshots/` | 界面预览截图（主界面 / 播放列表 / 选项 / 扫描设置） |
 | `data/config.json` | 扫描根目录、自动扫描开关、缓存上限配置 |
 | `bin/ffmpeg.exe` | 外置 ffmpeg（可选，EXE 已内嵌；外置存在时优先使用） |
-| `denon.ico` | 程序图标（MUSIC 卷盘） |
+| `cassette.ico` | 程序图标（磁带双卷轴，深灰金属圆角） |
 | `build_exe.bat` | 一键重打包脚本 |
 | `start.bat` | 源码方式启动 |
 | `构建与交接手册.md` | 完整环境、架构、打包命令与踩坑记录 |
 | `DSD自检清单.md` | DSD / 无损播放自检清单 |
+| `项目说明.md` | AI 接力交接说明（进度、决策原因、环境命令与下一步） |
 
 ## 使用
 
-1. 双击 `DENON-Player.exe`，自动以应用模式打开 `http://127.0.0.1:8765/`。
+1. 双击 `Cassette-Deck.exe`，自动以应用模式打开 `http://127.0.0.1:8765/`。
 2. 首次运行按 `data/config.json` 里的 `roots` 全盘扫描（约 54 万文件，几分钟）；之后秒开。
 3. 想改扫描范围或缓存上限，在程序设置页调整并保存。
 4. 底部 **FULLSCREEN** 键或 `F11` 进入真全屏。
@@ -91,8 +94,8 @@
 需要 Python 3.13 + PyInstaller 6.20，执行 `build_exe.bat`：
 
 ```bat
-pyinstaller --onefile --console --clean --noconfirm --name DENON-Player ^
-  --icon denon.ico --add-data "static;static" --add-binary "bin\ffmpeg.exe;bin" ^
+pyinstaller --onefile --console --clean --noconfirm --name Cassette-Deck ^
+  --icon cassette.ico --add-data "static;static" --add-binary "bin\ffmpeg.exe;bin" ^
   --exclude-module tkinter --exclude-module matplotlib --exclude-module numpy ^
   --exclude-module PIL --exclude-module PyQt5 --exclude-module PySide6 ^
   launcher.py
@@ -102,5 +105,6 @@ pyinstaller --onefile --console --clean --noconfirm --name DENON-Player ^
 
 ## 说明
 
-- 仓库**不包含**个人曲库索引 `data/index.json`、转码缓存 `cache/`、外置 `bin/ffmpeg.exe`（约 100MB，已内嵌在 EXE 中）与运行日志。
+- 仓库**不包含**个人曲库索引 `data/index.json`、转码缓存 `cache/`、运行日志、外置 `bin/ffmpeg.exe`（约 100MB，已内嵌在 EXE 中）与 EXE 二进制本身（EXE 请从程序包或 Release 获取）。
+- 运行日志文件名：`cassette-deck.log`（生成在 EXE 同级目录，只读目录下自动退到系统临时目录）。
 - 仅支持 Windows 64 位。

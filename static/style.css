@@ -1,4 +1,4 @@
-/* DENON 卡座风格播放器 · 高保真皮肤 */
+/* Cassette Deck 磁带机卡座风格播放器 · 高保真皮肤 */
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
@@ -55,7 +55,7 @@ button { cursor: pointer; }
 
 /* ---------------------------------------------------------- 左列 */
 .col-left { position: relative; padding: 2px 4px; }
-/* 品牌铭牌：MUSIC 金属渐变字 + 淡金下划线 */
+/* 品牌铭牌：Cassette Deck 金属渐变字 + 淡金下划线 */
 .brand {
   display: flex; align-items: center;
   height: 22px; margin: 1px 0 14px 2px; position: relative;
@@ -66,8 +66,8 @@ button { cursor: pointer; }
   box-shadow: 0 1px 0 rgba(0,0,0,.65);
 }
 .brand-word {
-  font: 700 20px/1 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: 3px; white-space: nowrap;
+  font: 700 13.5px/1 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.6px; white-space: nowrap;
   background: linear-gradient(180deg, #fff 0%, #d9dde2 42%, #8e949b 50%, #eef1f4 58%, #aeb4ba 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.9));
@@ -583,7 +583,7 @@ body.mini.top .mini-bar { top: 16px; bottom: auto; }
 .compact .deck-main { grid-template-columns: 92px minmax(0, 1fr) 126px; }
 .compact .col-cassette { display: none; }
 .compact .brand { height: 20px; margin-bottom: 12px; }
-.compact .brand-word { font-size: 17px; letter-spacing: 2.2px; }
+.compact .brand-word { font-size: 11px; letter-spacing: 0.2px; }
 .compact .lcd { padding-top: 12px; }
 .compact .meter-area { height: 82px; }
 
