@@ -1,0 +1,18 @@
+# 个人曲库索引 / 转码缓存 / 运行日志
+data/index.json
+cache/
+denon-player.log
+
+# 外置 ffmpeg（100MB，已内嵌在 EXE 中）
+bin/ffmpeg.exe
+
+# 构建中间产物与 Python 缓存
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+
+# WorkBuddy 项目记录
+.workbuddy/
+preview.miora

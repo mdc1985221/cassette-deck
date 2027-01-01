@@ -1,0 +1,9 @@
+{
+  "roots": [
+    "C:\\",
+    "D:\\",
+    "E:\\"
+  ],
+  "auto_scan": true,
+  "cache_limit_gb": 2.0
+}

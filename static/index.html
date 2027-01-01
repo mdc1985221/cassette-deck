@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSIC · 卡座音乐播放器</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="power-on">
+
+<div class="stage">
+  <div class="deck" id="deck">
+    <!-- ============ 主机面板 ============ -->
+    <div class="deck-main">
+
+      <!-- 左：电源 / 开仓 / 耳机 -->
+      <section class="col-left">
+        <div class="brand" aria-label="MUSIC"><span class="brand-word">MUSIC</span></div>
+        <div class="sect-label">POWER</div>
+        <button class="power-btn on" id="btnPower" title="电源开关 (P)">
+          <span class="power-ind"></span>
+          <span class="power-cap">POWER</span>
+        </button>
+        <div class="sect-hr"></div>
+        <button class="key key-sm" id="btnOpen"><span class="dot"></span> OPEN</button>
+        <div class="phones">
+          <div class="sect-label">PHONES</div>
+          <div class="jack"><div class="jack-hole"></div></div>
+        </div>
+      </section>
+
+      <!-- 中左：磁带仓 -->
+      <section class="col-cassette">
+        <div class="cassette-bay">
+          <div class="bay-label">CASSETTE DECK</div>
+          <div class="tape-window">
+            <div class="tape-shell">
+              <div class="shell-ridge"></div>
+              <div class="window-glass">
+                <div class="side-mark dx1">DX1</div>
+                <div class="reel-unit left">
+                  <div class="spool-wrap" id="spoolLeft"><div class="tape-spool"></div></div>
+                  <div class="reel" id="reelLeft"></div>
+                  <div class="reel-light"></div>
+                </div>
+                <div class="tape-center">
+                  <div class="tape-strip" id="tapeStrip">
+                    <span class="lab-rule"></span>
+                    <span class="lab-mid"></span>
+                    <span class="lab-blue"></span>
+                  </div>
+                </div>
+                <div class="reel-unit right">
+                  <div class="spool-wrap" id="spoolRight"><div class="tape-spool"></div></div>
+                  <div class="reel" id="reelRight"></div>
+                  <div class="reel-light"></div>
+                </div>
+                <div class="side-mark n90">90</div>
+                <div class="tape-label"></div>
+                <div class="tape-scale"></div>
+              </div>
+              <!-- 卡带下沿的定位孔与磁头开口；主导轴/压带轮在机器内部，正面看不到 -->
+              <div class="shell-bottom">
+                <i class="hole"></i><i class="hole"></i><span class="head-slot"></span><i class="hole"></i><i class="hole"></i>
+              </div>
+            </div>
+            <div class="glass-shine"></div>
+          </div>
+          <div class="dolby">DOLBY HX PRO</div>
+          <div class="mech-text">CLOSED LOOP DUAL CAPSTAN / 3 MOTOR MECHANISM</div>
+          <div class="mech-live" id="mechReadout">CAPSTAN 4.76cm/s FIXED · SUPPLY -- · TAKE-UP --</div>
+          <div class="head-text"><i>3-HEAD SYSTEM</i></div>
+          <span class="screw s1"></span><span class="screw s2"></span>
+          <span class="screw s3"></span><span class="screw s4"></span>
+        </div>
+      </section>
+
+      <!-- 中右：LCD + 走带控制 -->
+      <section class="col-main">
+        <div class="lcd-frame">
+          <div class="lcd" id="lcd">
+            <div class="lcd-scan"></div>
+            <div class="lcd-head">
+              <span class="ch ch-l">L</span>
+              <div class="lcd-title-wrap"><div class="lcd-title" id="lcdTitle">? - NO DISC • READY</div></div>
+              <span class="ch ch-r">R</span>
+            </div>
+            <div class="meter-area">
+              <div class="ch-bars left" id="barL"></div>
+              <div class="led-meter" id="ledMeter"></div>
+              <div class="ch-bars right" id="barR"></div>
+            </div>
+            <div class="lcd-info">
+              <div class="remote-sensor"><span class="sensor"></span> REMOTE SENSOR</div>
+              <div class="lcd-time" id="lcdTime">00:00</div>
+              <div class="lcd-spec" id="lcdSpec">-- KHZ / -- BIT</div>
+            </div>
+            <div class="lcd-progress">
+              <div class="prog-track" id="progTrack"><div class="prog-fill" id="progFill"></div><div class="prog-head" id="progHead"></div></div>
+              <div class="prog-scale"><span>0</span><span>50</span><span>1.00</span></div>
+            </div>
+            <div class="lcd-status">
+              <span class="st" id="stSeq">SEQUENCE</span>
+              <span class="st" id="stRepeat">REPEAT</span>
+              <span class="st" id="stPlay">PLAY</span>
+              <span class="st" id="stShuffle">SHUFFLE</span>
+              <span class="st" id="stLossless">LOSSLESS</span>
+              <span class="st" id="stBypass">BYPASS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="key key-tr" id="btnPrev" title="上一首"><span class="glyph">◀◀</span></button>
+          <button class="key key-tr" id="btnPause" title="暂停"><span class="glyph">Ⅱ</span> PAUSE</button>
+          <button class="key key-tr" id="btnRecord" title="录音（演示）"><span class="rec-dot"></span> RECORD</button>
+          <button class="key key-tr" id="btnStop" title="停止"><span class="glyph">■</span> STOP</button>
+          <button class="key key-tr key-play" id="btnPlay" title="播放"><span class="glyph">▶</span> PLAY</button>
+          <button class="key key-tr" id="btnNext" title="下一首"><span class="glyph">▶▶</span></button>
+          <button class="key key-tr key-rnd active" id="btnShuffleTr" title="随机播放（与底部 SHUFFLE 联动）"><span class="glyph">⤨</span> RANDOM</button>
+        </div>
+      </section>
+
+      <!-- 右：音量旋钮 -->
+      <section class="col-knob">
+        <div class="vol-caption" id="volCaption">- ∞ VOLUME · 100%</div>
+        <div class="knob-scale" id="volScale"></div>
+        <div class="knob big" id="volKnob" title="上下拖动 / 滚轮调节音量（⇕）">
+          <div class="knob-face"><div class="knob-grip"></div><div class="knob-mark"></div></div>
+        </div>
+        <div class="knob-bottom">
+          <button class="key key-sm" id="btnMute"><span class="dot"></span> MUTE</button>
+          <div class="layout-switch" id="btnLayout">切换布局</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 底部功能条 ============ -->
+    <div class="deck-bottom">
+      <div class="bottom-keys">
+        <button class="key key-mini" id="btnMenu">MAIN MENU</button>
+        <button class="key key-mini" id="btnOptions">OPTIONS</button>
+        <button class="key key-mini" id="btnPlaylist">PLAYLIST</button>
+        <button class="key key-mini active" id="btnShuffle"><span class="dot"></span> SHUFFLE</button>
+        <button class="key key-mini active" id="btnRepeat"><span class="dot"></span> REPEAT</button>
+        <button class="key key-mini" id="btnOnTop">STAY ON TOP</button>
+        <button class="key key-mini" id="btnMinimize">MINIMIZE</button>
+        <button class="key key-mini" id="btnFullscreen" title="全屏 / 退出全屏（也可按 F11）">FULLSCREEN</button>
+      </div>
+      <div class="balance-block">
+        <div class="bal-caption">LEFT <b>BALANCE</b> RIGHT</div>
+        <div class="knob small" id="balKnob" title="左右声道平衡">
+          <div class="knob-face"><div class="knob-mark"></div></div>
+        </div>
+      </div>
+      <div class="status-led"><span class="led" id="powerLed"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ 抽屉：音乐库 / 设置 / 选项 ============ -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-bar">
+      <div class="drawer-tabs">
+        <button class="tab active" data-tab="library">音乐库 <span id="libCount">0</span></button>
+        <button class="tab" data-tab="settings">扫描设置</button>
+        <button class="tab" data-tab="options">选项 / 说明</button>
+      </div>
+      <button class="drawer-close" id="btnCloseDrawer">✕ CLOSE</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 音乐库 -->
+      <div class="tab-pane active" id="pane-library">
+        <div class="toolbar">
+          <input type="text" id="searchInput" class="inp" placeholder="搜索歌名 / 歌手 / 专辑 / 路径… ( / 聚焦)">
+          <select id="formatFilter" class="inp sel"><option value="">全部格式</option></select>
+          <label class="chk"><input type="checkbox" id="losslessOnly"> 仅无损</label>
+          <label class="chk"><input type="checkbox" id="includeNonMusic"> 显示非音乐文件</label>
+          <button class="btn" id="btnRescan">重新扫描全盘</button>
+          <span class="scan-info" id="scanInfo">准备中…</span>
+        </div>
+        <div class="lib-head"><span>#</span><span>标题 / 艺术家</span><span>格式</span><span>规格</span><span>大小</span><span>时长</span><span></span></div>
+        <div class="lib-list" id="libList"></div>
+        <div class="lib-foot"><button class="btn" id="btnMore">加载更多</button><span id="libFootInfo"></span></div>
+      </div>
+
+      <!-- 扫描设置 -->
+      <div class="tab-pane" id="pane-settings">
+        <div class="opt-grid">
+          <div class="opt-card">
+            <h3>扫描范围</h3>
+            <p>默认扫描本机全部固定磁盘，自动跳过 Windows / AppData / node_modules 等系统目录；只索引大于 16 KB 的音频文件。</p>
+            <p class="hint">非音乐判定规则：① MP4 / MKV 等容器含视频轨 → 直接排除；② Windows Media、sounds、ringtones、WeChat Files 等音效/语音目录；③ AMR / 3GP / M4R 等语音格式；④ 文件名含 VID_、录音、voice、ringtone 等；⑤ 时长 &lt; 15 秒、采样率 ≤ 16 kHz 或码率 &lt; 64 kbps。被过滤的文件仍会保留在索引中，可在音乐库勾选「显示非音乐文件」查看，并标注原因。</p>
+            <div id="driveChecks" class="drive-checks"></div>
+            <div class="row"><input class="inp" id="extraRoot" placeholder="追加目录，例如 D:\Music"><button class="btn" id="btnAddRoot">添加</button></div>
+            <button class="btn primary" id="btnSaveScan">保存并重新扫描</button>
+          </div>
+          <div class="opt-card">
+            <h3>解码引擎</h3>
+            <p>主流格式（MP3 / FLAC / WAV / M4A / AAC / OGG / Opus）由浏览器原生解码，文件不做任何重编码。</p>
+            <p>APE / WavPack / TTA / TAK / ALAC / DSD / WMA / AIFF 等浏览器不认的格式，需要 ffmpeg 转码后再播放。</p>
+            <div id="ffmpegState" class="engine-state">检测中…</div>
+            <button class="btn primary" id="btnInstallFfmpeg">一键安装便携解码引擎（约 37 MB）</button>
+            <pre class="log" id="installLog"></pre>
+            <h3>DSD 原生输出（foobar2000）</h3>
+            <p class="hint">浏览器无法直出 DSD 原始码流。内置播放会把 DSD 转成 24bit/88.2kHz FLAC；若需要 ASIO / DoP / native DSD 原码输出，可指定 foobar2000.exe，然后在音乐库右键选择「用 foobar2000 打开」。</p>
+            <div class="row"><input class="inp" id="fb2kPath" placeholder="foobar2000.exe 完整路径（未安装可留空）"><button class="btn" id="btnSavePlayer">保存</button></div>
+            <div class="hint" id="playerState"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 选项 -->
+      <div class="tab-pane" id="pane-options">
+        <div class="opt-grid">
+          <div class="opt-card">
+            <h3>无损与高解析</h3>
+            <label class="radio"><input type="radio" name="quality" value="lossless" checked> <b>无损优先（默认）</b>：冷门无损格式转 FLAC，保留原始位深与采样率（&gt;96 kHz 限到 96 kHz 以保证浏览器兼容）；DSD 转 24bit/88.2k PCM FLAC。</label>
+            <label class="radio"><input type="radio" name="quality" value="compat"> <b>兼容优先</b>：转为 320 kbps MP3，体积小、占资源少，但有二次有损压缩。</label>
+            <label class="chk"><input type="checkbox" id="bypassToggle"> <b>Hi-Res 直通模式</b>：音频不经过 Web Audio（避免重采样到系统 48 kHz），频谱关闭，输出更接近 bit-perfect。</label>
+            <label class="chk"><input type="checkbox" id="rgToggle"> <b>统一响度（ReplayGain）</b>：按曲目 ReplayGain 标签自动拉平各曲音量，免去频繁调旋钮；无标签的曲目保持原样。增益限制在 −30 ～ +6 dB 以防削波。</label>
+            <p class="hint">ReplayGain 与直通模式可同时开启：直通只跳过应用内重采样，响度增益仍会施加。若追求绝对原始电平，请关闭本项。</p>
+            <p class="hint">注：浏览器输出仍经过操作系统混音器，无法做到 WASAPI 独占 / bit-perfect 硬件输出；直通模式只是避免应用内重采样。默认音量 100%（数字域无衰减），平衡居中时自动旁路声像节点。</p>
+            <h3>当前解码链路</h3>
+            <div class="chain-info" id="chainInfo">未播放 · 等待选曲</div>
+            <div class="row"><button class="btn" id="btnClearCache">清理转码缓存</button><span id="cacheInfo" class="hint"></span></div>
+            <label class="chk" style="margin-top:8px">转码缓存上限
+              <input class="inp" id="cacheLimit" type="number" min="0" max="50" step="0.5" style="width:72px;padding:4px 6px"> GB
+              <span class="hint">（0 = 不限；超限自动清理最久未用的转码文件）</span>
+            </label>
+          </div>
+          <div class="opt-card">
+            <h3>快捷键</h3>
+            <p class="keys">空格 = 播放/暂停　·　N / P = 下一首/上一首<br>← → = 快退/快进 5 秒　·　↑ ↓ = 音量　·　M = 静音<br> / = 搜索　·　L = 切换布局　·　F = 打开文件夹</p>
+            <h3>关于</h3>
+            <p>本地运行，仅监听 127.0.0.1，不上传任何文件。索引与转码缓存保存在程序目录 data / cache 文件夹，可随时删除后重建。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 迷你条 -->
+  <div class="mini-bar" id="miniBar">
+    <div class="mini-led"></div>
+    <div class="mini-title" id="miniTitle">NO DISC</div>
+    <div class="mini-time" id="miniTime">00:00</div>
+    <button class="mini-btn" id="miniPrev">◀◀</button>
+    <button class="mini-btn" id="miniPlay">▶</button>
+    <button class="mini-btn" id="miniNext">▶▶</button>
+    <button class="mini-btn restore" id="miniRestore">▣ 还原</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="hint-bar" id="hintBar">正在扫描本机音乐文件…　<span>点击 PLAYLIST 查看音乐库</span></div>
+</div>
+
+<!-- 右键菜单放在缩放容器之外，保证 fixed 定位与鼠标坐标一致 -->
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-title" id="ctxTitle">—</div>
+  <button data-act="play">▶ 播放此曲</button>
+  <button data-act="external">▷ 用系统播放器打开（DSD 原生）</button>
+  <button data-act="folder">▤ 打开文件位置 (F)</button>
+  <button data-act="copy">⧉ 复制完整路径</button>
+  <button data-act="info">ⓘ 查看音频规格</button>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<audio id="audioB" preload="metadata"></audio>
+<script src="/app.js"></script>
+</body>
+</html>

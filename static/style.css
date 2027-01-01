@@ -1,0 +1,615 @@
+/* DENON 卡座风格播放器 · 高保真皮肤 */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: #0b0c0e;
+  background-image:
+    radial-gradient(ellipse at 50% 12%, #22252a 0%, #101114 55%, #08090a 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  color: #c9cbd0;
+  font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+button, input, select { font-family: inherit; }
+button { cursor: pointer; }
+
+.stage {
+  position: absolute; top: 50%; left: 50%;
+  width: 1280px;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+/* ---------------------------------------------------------- 金属外壳 */
+.deck {
+  position: relative;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, rgba(0,0,0,.02) 1px 2px, transparent 2px 4px),
+    linear-gradient(180deg, #45474b 0%, #2c2e32 12%, #232428 52%, #303236 82%, #1d1f22 100%);
+  border: 1px solid #575a60;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.8),
+    0 18px 55px rgba(0,0,0,.85), 0 2px 0 #101114;
+  padding: 9px 10px 0;
+  overflow: hidden;
+  transition: filter .35s ease;
+}
+.deck::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255,255,255,.07) 0%, transparent 22%, transparent 74%, rgba(255,255,255,.035) 100%);
+}
+.sect-label, .vol-caption, .bal-caption, .bay-label {
+  font-size: 9px; letter-spacing: 1.2px; color: #b9bcc1; text-transform: uppercase;
+  font-weight: 600; text-shadow: 0 1px 1px #000;
+}
+.deck-main {
+  display: grid;
+  grid-template-columns: 112px 366px minmax(0, 1fr) 126px;
+  gap: 10px;
+  height: 258px;
+  position: relative; z-index: 1;
+}
+
+/* ---------------------------------------------------------- 左列 */
+.col-left { position: relative; padding: 2px 4px; }
+/* 品牌铭牌：MUSIC 金属渐变字 + 淡金下划线 */
+.brand {
+  display: flex; align-items: center;
+  height: 22px; margin: 1px 0 14px 2px; position: relative;
+}
+.brand::after {
+  content: ""; position: absolute; left: 0; right: 2px; bottom: -4px; height: 1px;
+  background: linear-gradient(90deg, rgba(214,178,106,.8), rgba(214,178,106,.16) 62%, transparent);
+  box-shadow: 0 1px 0 rgba(0,0,0,.65);
+}
+.brand-word {
+  font: 700 20px/1 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 3px; white-space: nowrap;
+  background: linear-gradient(180deg, #fff 0%, #d9dde2 42%, #8e949b 50%, #eef1f4 58%, #aeb4ba 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.9));
+}
+.col-left .sect-label { margin-bottom: 7px; letter-spacing: 2px; }
+/* 机械式电源琴键：弹起 = 关，按下锁定 = 开；左上角小红色 LED 指示灯 */
+.power-btn {
+  width: 62px; height: 40px; border-radius: 3px; margin-left: 2px;
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  background: linear-gradient(180deg, #5b5f64 0%, #36393d 46%, #232629 54%, #17191c 100%);
+  border: 1px solid #0b0c0d;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -2px 3px rgba(0,0,0,.7),
+              0 3px 0 #0e0f11, 0 5px 7px rgba(0,0,0,.75);
+  transition: transform .09s ease, box-shadow .09s ease;
+}
+.power-btn::before {
+  content: ""; position: absolute; inset: 1px 1px auto 1px; height: 46%;
+  border-radius: 2px 2px 0 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px);
+}
+.power-ind {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: #2a0d0b; border: 1px solid #0a0b0c;
+  box-shadow: inset 0 1px 2px #000, 0 1px 0 rgba(255,255,255,.12);
+}
+.power-btn.on .power-ind {
+  background: radial-gradient(circle at 38% 32%, #ff9a80, #e53524 55%, #7a120c);
+  box-shadow: 0 0 7px rgba(255,70,50,.95), 0 0 14px rgba(255,50,35,.55), inset 0 0 2px #fff;
+}
+.power-cap {
+  font: 700 9px/1 Arial, sans-serif; letter-spacing: 1.7px; color: #d2d5d9;
+  text-shadow: 0 1px 0 rgba(255,255,255,.22), 0 -1px 0 rgba(0,0,0,.9);
+}
+.power-btn.on {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.82), inset 0 1px 0 rgba(255,255,255,.12),
+              0 1px 0 #0e0f11, 0 2px 3px rgba(0,0,0,.7);
+}
+.power-btn:active { transform: translateY(3px); }
+.sect-hr { height: 1px; background: linear-gradient(90deg, transparent, #5a5d62, transparent); margin: 17px 0 12px; }
+.phones { position: absolute; bottom: 8px; left: 4px; }
+.jack {
+  width: 30px; height: 30px; border-radius: 50%; margin-top: 7px; margin-left: 6px;
+  background: radial-gradient(circle at 38% 32%, #6c6f74, #26282c 62%, #111 100%);
+  border: 1px solid #0b0c0d; box-shadow: inset 0 1px 2px rgba(255,255,255,.3), 0 2px 4px #000;
+  display: flex; align-items: center; justify-content: center;
+}
+.jack-hole { width: 13px; height: 13px; border-radius: 50%; background: #050506; box-shadow: inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,.16); }
+
+/* ---------------------------------------------------------- 按键 */
+.key {
+  color: #e2e4e8; font-size: 10px; letter-spacing: .9px; font-weight: 700;
+  background: linear-gradient(180deg, #56585e 0%, #3c3e43 45%, #2c2e32 55%, #3d3f44 100%);
+  border: 1px solid #0f1012; border-top-color: #7a7d83;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -2px 3px rgba(0,0,0,.5), 0 2px 3px rgba(0,0,0,.7);
+  text-shadow: 0 1px 2px #000, 0 0 1px rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  transition: transform .06s, box-shadow .06s, background .12s;
+  white-space: nowrap;
+}
+.key:hover { background: linear-gradient(180deg, #62656b, #414348 55%, #484a50); border-top-color: #9a9da3; }
+.key:active, .key.pressed {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08), 0 1px 0 rgba(255,255,255,.08);
+  background: linear-gradient(180deg, #2a2c30, #3a3c41);
+}
+.key-sm { height: 26px; width: 100%; font-size: 9px; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: #1c1e20; box-shadow: inset 0 1px 1px #000; flex: none; }
+.key.active .dot { background: #63e6c1; box-shadow: 0 0 6px #4ce0b8, inset 0 0 2px #fff; }
+.glyph { font-size: 12px; color: #d6d9de; }
+.rec-dot { width: 7px; height: 7px; border-radius: 50%; background: #7d1f1c; box-shadow: inset 0 1px 1px #000; }
+
+/* ---------------------------------------------------------- 磁带仓 */
+.col-cassette { min-width: 0; }
+.cassette-bay {
+  height: 100%; position: relative; border-radius: 3px;
+  background: linear-gradient(180deg, #141518 0%, #1c1e21 8%, #24262a 50%, #1a1c1f 100%);
+  border: 1px solid #0d0e10;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 3px 12px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.1);
+  padding: 15px 13px 10px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.bay-label { position: absolute; top: 6px; left: 10px; font-size: 7px; color: #63666b; }
+.tape-window {
+  width: 100%; height: 96px; margin-top: 12px; position: relative;
+  background: linear-gradient(180deg, #08090a, #15171a 60%, #0b0c0e);
+  border: 2px solid #0a0b0c; border-radius: 3px;
+  box-shadow: inset 0 0 20px #000, inset 0 2px 4px rgba(0,0,0,.9),
+              inset 0 0 0 1px rgba(255,255,255,.11), 0 1px 0 rgba(255,255,255,.13);
+  padding: 6px 8px; overflow: hidden;
+}
+.tape-shell {
+  position: relative; width: 100%; height: 100%; border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07), transparent 18%),
+    linear-gradient(180deg, #393b3e, #282a2d 55%, #1d1f22);
+  border: 1px solid #0b0c0e;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 6px rgba(0,0,0,.7);
+  padding: 5px 6px 0;
+}
+.shell-ridge { position: absolute; top: 2px; left: 8px; right: 8px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.17), transparent); }
+.window-glass {
+  height: 62px; display: flex; align-items: center; justify-content: center; gap: 5px; position: relative;
+  background:
+    linear-gradient(180deg, rgba(130,140,145,.11), rgba(8,10,12,.6) 42%, rgba(70,76,80,.13)),
+    #101214;
+  border: 1px solid #050607; border-radius: 2px;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.05);
+  padding: 0 6px;
+}
+.side-mark { width: 34px; text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 15px; letter-spacing: 1px; opacity: .6; text-shadow: 0 1px 2px #000; flex: none; }
+.side-mark.dx1 { color: #a9adb2; }
+/* 特写里 "90" 是细线描边字，不是实心金色 */
+.side-mark.n90 {
+  color: transparent; opacity: .75;
+  -webkit-text-stroke: .7px rgba(226,222,206,.9);
+  text-shadow: none;
+}
+.reel-unit { width: 54px; height: 54px; flex: none; position: relative; display: flex; align-items: center; justify-content: center; }
+/* 黑色磁带卷：绕在米白轮毂外面，直径随放带/收带实时变化 */
+.spool-wrap {
+  position: absolute; inset: 0; margin: auto;
+  width: 54px; height: 54px; border-radius: 50%; z-index: 1;
+  /* transform: scale(r) 由 mechTick() 逐帧缓动，卷径连续变化 */
+}
+.tape-spool {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    /* 两道横向镜面反光带，真实带卷在灯下就是这个效果 */
+    linear-gradient(180deg, transparent 0 16%, rgba(255,255,255,.15) 22%, transparent 31%,
+                            transparent 57%, rgba(255,255,255,.085) 65%, transparent 74%),
+    /* 一圈圈带层的边缘，间隙比之前更明显，才像「卷起来的带子」而不是一块黑饼 */
+    repeating-radial-gradient(circle, rgba(216,204,178,.13) 0 1px, rgba(0,0,0,.52) 1px 2.5px),
+    radial-gradient(circle, #0a0807 0 52%, #1d1814 78%, #3c3630 94%, #5a554c 100%);
+  /* 双亮环把黑卷从同样深的玻璃背景里勾出来，读成一个实实在在的轮；外缘加一道更亮的描边 */
+  box-shadow:
+    inset 0 0 0 2px rgba(214,206,182,.85),
+    inset 0 0 0 3.4px rgba(0,0,0,.92),
+    inset 0 0 0 5px rgba(160,154,140,.22),
+    inset 0 0 18px rgba(0,0,0,.82),
+    0 0 0 1px #050607, 0 0 11px rgba(0,0,0,.95);
+  /* 角度由 app.js 的走带积分器按 ω = v / r 逐帧累加，避免改 animationDuration 造成跳帧 */
+}
+/* 带尾接头：同心圆纹理本身旋转对称，靠这条明显的浅色径向缝 + 外缘接头块才看得出带卷在转 */
+.tape-spool::after {
+  content: ""; position: absolute; left: 50%; top: 2px; width: 2px; height: 45%;
+  background: linear-gradient(180deg, rgba(232,222,196,.8), rgba(232,222,196,.14) 70%, transparent);
+  box-shadow: 0 0 3px rgba(255,248,220,.4);
+  transform: translateX(-50%);
+}
+.tape-spool::before {
+  content: ""; position: absolute; left: 50%; top: 2px; width: 8px; height: 4px;
+  border-radius: 1px; transform: translateX(-50%);
+  background: rgba(232,222,196,.6);
+  box-shadow: 0 0 3px rgba(255,248,220,.3);
+}
+/* 光源高光固定在玻璃上，不随卷盘旋转，转动才显得真实 */
+.reel-light {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 3;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255,255,255,.13), transparent 44%),
+    radial-gradient(circle at 74% 82%, rgba(0,0,0,.34), transparent 48%);
+}
+/* 米白半透明轮毂：直径固定 26px，约为满卷黑盘的 0.62；黑带卷最小直径也大于轮毂，故暗环始终可见 */
+.reel {
+  position: relative; z-index: 2; width: 26px; height: 26px; border-radius: 50%;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.85));
+  /* 卷盘转向与角速度完全由主导轴恒线速度和当前卷径决定，见 mechTick() */
+}
+.reel svg { width: 100%; height: 100%; display: block; }
+/* 特写里两个卷盘之间的那颗蓝色索引圆点 */
+.tape-center { width: 96px; height: 26px; flex: none; display: flex; align-items: center; position: relative; }
+.tape-center::before {
+  content: ""; position: absolute; left: -5px; top: 50%; width: 8px; height: 8px;
+  transform: translateY(-50%); border-radius: 50%; z-index: 4;
+  background: radial-gradient(circle at 34% 30%, #68bdee, #1a7fc4 55%, #0d4e83);
+  box-shadow: 0 0 3px rgba(30,140,215,.7), inset 0 0 0 1px rgba(255,255,255,.28);
+}
+/* 磁带上沿的米白纸质标签、下沿的白色刻度边 */
+.tape-label {
+  position: absolute; left: 5px; right: 5px; top: 0; height: 8px; z-index: 4; pointer-events: none;
+  background: linear-gradient(180deg, rgba(236,228,205,.72), rgba(206,197,172,.55));
+  box-shadow: 0 1px 2px rgba(0,0,0,.4), inset 0 -1px 0 rgba(255,255,255,.28);
+}
+.tape-label::before, .tape-label::after {
+  content: ""; position: absolute; top: 1px; width: 74px; height: 6px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(90,84,70,.24), transparent 72%);
+  filter: blur(1px);
+}
+.tape-label::before { left: 12%; } .tape-label::after { right: 14%; }
+.tape-scale {
+  position: absolute; left: 5px; right: 5px; bottom: 0; height: 4px; z-index: 4; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.62) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(226,222,208,.5), rgba(180,176,162,.4));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+}
+/* 两卷盘之间：真实卡带是银白/浅灰的刻度标签纸，不是褐色带体 */
+.tape-strip {
+  width: 100%; height: 24px; display: flex; align-items: stretch; border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, rgba(38,48,58,.42) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #e6e9e9, #b9c0c3 48%, #d2d8d9);
+  background-size: 24px 100%, 100% 100%;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.18);
+  overflow: hidden;
+}
+.lab-rule {
+  width: 20px; flex: none; border-right: 1px solid #6e6a5c;
+  background:
+    repeating-linear-gradient(90deg, #3c4650 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #e0dbcb, #bfb9a8);
+}
+.lab-mid { flex: 1; }
+.lab-blue {
+  width: 7px; flex: none;
+  background: linear-gradient(180deg, #2a80b8, #125079);
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.2), inset -1px 0 2px rgba(0,0,0,.4);
+}
+/* 卡带下沿：定位孔 + 磁头开口（真实卡带外壳底部就有这一排）。
+   主导轴 / 压带轮 / 磁头都在机器内部、磁带背面，正面窗口看不到，不画出来。 */
+.shell-bottom { height: 10px; display: flex; align-items: center; justify-content: center; gap: 11px; }
+.shell-bottom .hole {
+  width: 5px; height: 5px; border-radius: 50%; background: #0a0b0c;
+  box-shadow: inset 0 1px 1px #000, 0 1px 0 rgba(255,255,255,.09);
+}
+.head-slot {
+  width: 46px; height: 4px; border-radius: 2px;
+  background: linear-gradient(180deg, #101112, #2c2e31);
+  box-shadow: inset 0 1px 2px #000;
+}
+.mech-live {
+  margin-top: 4px; font: 7px/1.5 Consolas, "Courier New", monospace;
+  letter-spacing: .55px; color: #7f8a86; text-align: center;
+  text-shadow: 0 0 5px rgba(120,200,170,.18);
+}
+.glass-shine {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(112deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.02) 18%, transparent 34%, transparent 64%, rgba(255,255,255,.055) 79%, transparent 93%),
+    linear-gradient(180deg, rgba(255,255,255,.055), transparent 22%, transparent 76%, rgba(0,0,0,.3));
+}
+.dolby { margin-top: 20px; font-size: 15px; letter-spacing: 4px; font-family: Georgia, "Times New Roman", serif; color: #d8ab5a; text-shadow: 0 1px 2px #000; }
+.mech-text { margin-top: 9px; font-size: 9px; letter-spacing: 1.1px; color: #a9acb1; text-align: center; }
+.head-text { margin-top: 8px; font-size: 16px; color: #a2a5aa; font-family: Georgia, serif; letter-spacing: 1px; text-shadow: 0 1px 1px #000; }
+.screw { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #777, #2a2b2d); box-shadow: inset 0 0 0 1px #111; }
+.screw::after { content: ""; position: absolute; top: 3px; left: 1px; width: 5px; height: 1px; background: #141516; transform: rotate(35deg); }
+.s1 { top: 6px; left: 6px; } .s2 { top: 6px; right: 6px; } .s3 { bottom: 6px; left: 6px; } .s4 { bottom: 6px; right: 6px; }
+
+/* ---------------------------------------------------------- LCD */
+.col-main { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.lcd-frame {
+  flex: 1; padding: 7px; border-radius: 3px;
+  background: linear-gradient(180deg, #101113, #1c1e21);
+  border: 1px solid #070809;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.12);
+}
+.lcd {
+  position: relative; height: 100%; padding: 8px 11px 6px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #0a1512 0%, #040807 75%);
+  border: 1px solid #0c1a16; border-radius: 2px;
+  box-shadow: inset 0 0 22px #000, inset 0 0 3px rgba(80,220,180,.15);
+  color: #7ee6c0; font-family: "Consolas", "Courier New", monospace;
+  display: flex; flex-direction: column;
+}
+.lcd-scan {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 1px, transparent 1px 3px);
+}
+.power-off .lcd { color: #1c332c; text-shadow: none; }
+.power-off .lcd * { color: #1c332c !important; box-shadow: none !important; background-image: none !important; }
+.lcd-head { display: flex; align-items: center; gap: 8px; height: 22px; }
+.ch { font-size: 12px; font-weight: 700; color: #7ee6c0; text-shadow: 0 0 9px rgba(95,205,168,.8); }
+.lcd-title-wrap { flex: 1; overflow: hidden; }
+.lcd-title {
+  font-size: 14px; letter-spacing: .4px; white-space: nowrap;
+  text-shadow: 0 0 9px rgba(110,235,195,.6);
+  display: inline-block; padding-left: 0;
+}
+.lcd-title.scroll { animation: marquee 14s linear infinite; }
+@keyframes marquee { 0%,8% { transform: translateX(0); } 88%,100% { transform: translateX(var(--shift, -180px)); } }
+/* 电平表抬到 CRT 扫描线之上，否则整片点阵被一层黑栅压灰、看不清格 */
+.meter-area { position: relative; z-index: 4; display: flex; align-items: flex-end; gap: 7px; height: 62px; margin-top: 2px; }
+.led-meter { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 2px; height: 100%; }
+.led-col { flex: 1; display: flex; flex-direction: column-reverse; gap: 2px; height: 100%; }
+.led {
+  flex: 1; border-radius: 1px; background: #173129;
+  /* 熄灭态也描一圈暗边，格阵始终分明 */
+  box-shadow: inset 0 0 0 1px rgba(110,220,185,.22), inset 0 1px 1px rgba(0,0,0,.55);
+  transition: background .05s linear, box-shadow .05s linear;
+}
+.led.l0.on, .led.l1.on { background: #4ff0bb; box-shadow: 0 0 4px rgba(65,230,175,.85), inset 0 0 0 1px rgba(255,255,255,.5); }
+.led.l2.on, .led.l3.on { background: #f0ea52; box-shadow: 0 0 4px rgba(230,225,70,.85), inset 0 0 0 1px rgba(255,255,255,.5); }
+.led.l4.on { background: #ffae3c; box-shadow: 0 0 5px rgba(255,175,50,.9), inset 0 0 0 1px rgba(255,255,255,.5); }
+.led.l5.on { background: #ff4a38; box-shadow: 0 0 6px rgba(255,70,55,.95), inset 0 0 0 1px rgba(255,255,255,.55); }
+.ch-bars { width: 16px; height: 100%; display: flex; flex-direction: column-reverse; gap: 2px; }
+.ch-bars .led.on { background: #ff6a4a; box-shadow: 0 0 5px rgba(255,100,70,.9), inset 0 0 0 1px rgba(255,255,255,.5); }
+.lcd-info { display: flex; align-items: center; margin-top: 5px; gap: 10px; height: 22px; }
+.remote-sensor { font-size: 9px; font-weight: 600; letter-spacing: 1px; color: #6cc4a8; display: flex; align-items: center; gap: 5px; }
+.sensor { width: 7px; height: 7px; border-radius: 50%; background: #172b26; box-shadow: inset 0 0 2px #000; }
+.lcd-time { font-size: 17px; font-weight: 700; letter-spacing: 1px; margin-left: auto; text-shadow: 0 0 10px rgba(110,235,195,.6); }
+.lcd-spec { font-size: 10px; color: #74d0ad; letter-spacing: .6px; min-width: 150px; text-align: right; }
+.lcd-progress { margin-top: 4px; }
+.prog-track {
+  height: 7px; position: relative; cursor: pointer;
+  background: linear-gradient(180deg, #0b1a17, #142923);
+  border: 1px solid #1d3a32; border-radius: 1px;
+}
+.prog-fill { position: absolute; left: 1px; top: 1px; bottom: 1px; width: 0%; background: linear-gradient(90deg, #1c7a5f, #5ce0b4); box-shadow: 0 0 7px rgba(80,220,180,.55); }
+.prog-head { position: absolute; top: -2px; left: 0%; width: 2px; height: 9px; background: #d8fff0; box-shadow: 0 0 6px #7fffd4; }
+.prog-scale { display: flex; justify-content: space-between; font-size: 9px; font-weight: 600; color: #5aa88c; margin-top: 2px; }
+.lcd-status { display: flex; gap: 7px; margin-top: auto; padding-top: 5px; flex-wrap: wrap; }
+.st {
+  font-size: 9px; font-weight: 700; letter-spacing: .6px; padding: 2px 7px; border-radius: 2px;
+  border: 1px solid #2a6352; color: #4a9c80; background: rgba(20,50,42,.35);
+}
+.st.on { color: #06231b; background: #66dfb6; border-color: #8af0cd; box-shadow: 0 0 8px rgba(102,223,182,.65); font-weight: 700; }
+.st.red.on { background: #ff5a3c; border-color: #ff8f78; color: #2b0a04; box-shadow: 0 0 8px rgba(255,90,60,.7); }
+
+/* ---------------------------------------------------------- 走带按键 */
+.transport { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; height: 38px; }
+.key-tr { height: 36px; font-size: 10px; letter-spacing: 1px; }
+.key-rnd { font-size: 9px; letter-spacing: .2px; }
+.key-rnd .glyph { font-size: 12px; }
+.key-play { border-top-color: #6c9c8c; }
+.key-play .glyph { color: #7dffd0; text-shadow: 0 0 10px rgba(80,230,180,.85); }
+
+/* ---------------------------------------------------------- 旋钮 */
+.col-knob { display: flex; flex-direction: column; align-items: center; position: relative; padding-top: 8px; }
+.vol-caption { font-size: 9px; color: #c2c5ca; letter-spacing: 1.2px; margin-bottom: 7px; font-weight: 600; }
+.knob-scale { position: absolute; top: 25px; width: 116px; height: 116px; border-radius: 50%; pointer-events: none; }
+.knob-scale i {
+  position: absolute; left: 50%; top: 50%; width: 2px; height: 4px; background: #92959a;
+  transform-origin: 50% 50%; opacity: .75;
+}
+/* 调音量是「上下拖动」：整列、旋钮本体及其子元素都给上下双向箭头，
+   拖动过程中即使指针移出旋钮，body 上也强制保持该光标 */
+.col-knob, .knob, .knob * { cursor: ns-resize; }
+body.knob-dragging, body.knob-dragging * { cursor: ns-resize !important; }
+.knob.dragging { box-shadow: 0 5px 12px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px #7fd8b4; }
+.knob {
+  position: relative; border-radius: 50%; cursor: ns-resize; flex: none;
+  background: linear-gradient(145deg, #5b5e63, #1b1d20 55%, #33363a);
+  box-shadow: 0 5px 12px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 1px #0d0e0f;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: none;
+}
+.knob.big { width: 94px; height: 94px; }
+.knob.small { width: 26px; height: 26px; }
+.knob-face {
+  position: relative; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,.035) 0 3deg, rgba(0,0,0,.05) 3deg 6deg),
+    radial-gradient(circle at 38% 30%, #62656a 0%, #3a3d42 38%, #1e2023 72%, #131518 100%);
+  box-shadow: inset 0 2px 4px rgba(255,255,255,.16), inset 0 -4px 10px rgba(0,0,0,.7), 0 1px 2px rgba(0,0,0,.7);
+}
+.knob.big .knob-face { width: 82px; height: 82px; }
+.knob.small .knob-face { width: 21px; height: 21px; }
+.knob-grip {
+  position: absolute; inset: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 45% 35%, rgba(255,255,255,.08), transparent 60%);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.35);
+}
+.knob-mark {
+  position: absolute; left: 50%; top: 5px; width: 3px; height: 15px; margin-left: -1.5px;
+  border-radius: 2px; background: #e8eaed; box-shadow: 0 0 6px rgba(255,255,255,.7);
+}
+.knob.small .knob-mark { height: 6px; top: 2px; width: 2px; margin-left: -1px; }
+.knob-val { position: absolute; bottom: -15px; font-size: 9px; color: #b3b6bb; letter-spacing: 1px; font-weight: 600; }
+.knob-bottom { width: 100%; margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 5px; }
+.knob-bottom .key-sm { width: 78px; }
+.layout-switch { font-size: 10px; color: #c7cad0; letter-spacing: 1px; cursor: pointer; text-shadow: 0 1px 1px #000; }
+.layout-switch:hover { color: #7ee6c0; }
+
+/* ---------------------------------------------------------- 底条 */
+.deck-bottom {
+  height: 58px; margin: 0 -10px; padding: 0 16px;
+  border-top: 1px solid #0f1012;
+  background: linear-gradient(180deg, #34363a 0%, #242629 40%, #191b1e 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+  display: flex; align-items: center; gap: 14px; position: relative; z-index: 1;
+}
+.bottom-keys { display: flex; gap: 7px; align-items: center; flex: 1; }
+.key-mini { height: 28px; padding: 0 12px; font-size: 9px; font-weight: 600; color: #d5d8dd; }
+.key-mini:hover { color: #8ff0cd; }
+.balance-block { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-right: 12px; }
+.bal-caption { font-size: 8px; letter-spacing: .9px; color: #a9acb1; font-weight: 600; }
+.bal-caption b { color: #d8dbdf; font-weight: 700; }
+.status-led { width: 16px; display: flex; justify-content: center; }
+.led { width: 7px; height: 7px; border-radius: 50%; background: #2a2c2f; box-shadow: inset 0 1px 2px #000; }
+.led.on { background: #63e6b6; box-shadow: 0 0 9px #4fe0aa, inset 0 0 2px #fff; }
+
+/* ---------------------------------------------------------- 抽屉 */
+.drawer {
+  margin-top: 10px; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(180deg, #2b2d31, #1b1d20);
+  border: 1px solid #4a4d52;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 14px 40px rgba(0,0,0,.7);
+  max-height: 0; opacity: 0; transition: max-height .3s ease, opacity .25s ease;
+}
+.drawer.open { max-height: 430px; opacity: 1; }
+.drawer-bar {
+  height: 38px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; border-bottom: 1px solid #0f1012;
+  background: linear-gradient(180deg, #3b3e43, #27292d);
+}
+.drawer-tabs { display: flex; gap: 4px; }
+.tab {
+  background: none; border: none; color: #b9bcc2; font-size: 12px; font-weight: 600; padding: 10px 16px 9px;
+  border-bottom: 2px solid transparent; letter-spacing: .5px;
+}
+.tab.active { color: #8ff0cd; border-bottom-color: #62ddb4; }
+.tab span { color: #888c92; margin-left: 4px; font-size: 11px; }
+.drawer-close { background: none; border: 1px solid #5d6066; color: #d0d3d8; font-size: 10px; font-weight: 600; padding: 5px 10px; border-radius: 3px; letter-spacing: 1px; }
+.drawer-close:hover { border-color: #7ee6c0; color: #7ee6c0; }
+.drawer-body { padding: 12px 14px 14px; height: 340px; overflow: hidden; }
+.tab-pane { display: none; height: 100%; }
+.tab-pane.active { display: flex; flex-direction: column; }
+.toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex: none; }
+.inp {
+  background: #111315; border: 1px solid #4a4d52; color: #e0e3e7; border-radius: 3px;
+  padding: 7px 10px; font-size: 12px; outline: none;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.7);
+}
+.inp:focus { border-color: #5ccaa5; }
+#searchInput { width: 330px; }
+.sel { width: 130px; }
+.chk, .radio { font-size: 11.5px; color: #cbd0d5; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.chk input, .radio input { accent-color: #55cfa5; }
+.btn {
+  background: linear-gradient(180deg, #52555b, #303236); border: 1px solid #0f1012;
+  border-top-color: #7a7d83; color: #e2e5e9; font-size: 11px; font-weight: 600; padding: 7px 13px; border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 3px rgba(0,0,0,.45), 0 2px 3px rgba(0,0,0,.5);
+  text-shadow: 0 1px 1px #000; transition: background .12s;
+}
+.btn:hover { color: #8ff0cd; background: linear-gradient(180deg, #5e6167, #383a3f); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { border-top-color: #5f9c88; color: #9ff5d6; }
+.scan-info { font-size: 11px; color: #a3a6ac; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 330px; }
+.lib-head, .lib-row {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) 62px 128px 76px 54px 62px;
+  gap: 8px; align-items: center;
+}
+.lib-head { font-size: 10px; color: #9fa3a9; letter-spacing: 1px; padding: 5px 10px; border-bottom: 1px solid #3a3d42; flex: none; font-weight: 600; }
+.lib-list { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.lib-list::-webkit-scrollbar { width: 8px; }
+.lib-list::-webkit-scrollbar-thumb { background: #4a4d52; border-radius: 4px; }
+.lib-row {
+  font-size: 12px; color: #d3d6db; padding: 6px 10px; cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,.045);
+}
+.lib-row:hover { background: rgba(110,220,185,.09); }
+.lib-row.current { background: rgba(95,205,168,.16); color: #9ff5d6; }
+.lib-row .num { color: #9a9ea4; font-family: Consolas, monospace; }
+.lib-row .tt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-row .tt small { color: #a0a4aa; margin-left: 7px; font-size: 10.5px; }
+.lib-row .fmt { color: #e0bd7e; font-family: Consolas, monospace; font-size: 10.5px; }
+.lib-row .spec { color: #a6cfc2; font-family: Consolas, monospace; font-size: 10.5px; }
+.lib-row .sz, .lib-row .dur { color: #a2a6ac; font-family: Consolas, monospace; font-size: 10.5px; }
+.lib-row .lossless-tag { color: #7fe6c1; border: 1px solid #357a63; border-radius: 2px; padding: 1px 3px; font-size: 9px; margin-left: 5px; }
+.lib-row .kind-tag { color: #e0c08a; border: 1px solid #7a6236; background: rgba(216,181,122,.08); border-radius: 2px; padding: 1px 3px; font-size: 9px; margin-left: 5px; cursor: help; }
+.lib-row .act { font-size: 10px; color: #9a9ea4; text-align: right; }
+.lib-foot { flex: none; padding-top: 8px; display: flex; align-items: center; gap: 12px; font-size: 10.5px; color: #a0a4aa; }
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 100%; }
+.opt-card {
+  background: rgba(0,0,0,.22); border: 1px solid #3c3f44; border-radius: 4px;
+  padding: 14px 16px; overflow-y: auto; font-size: 12px; line-height: 1.7; color: #c8cbd0;
+}
+.opt-card h3 { margin: 0 0 8px; font-size: 13px; color: #8ff0cd; letter-spacing: 1px; }
+.opt-card p { margin: 0 0 10px; }
+.opt-card .hint { color: #989ca2; font-size: 11px; }
+.radio { display: block; margin-bottom: 10px; line-height: 1.6; }
+.keys { font-family: Consolas, monospace; color: #b0ddd0; font-size: 11.5px; }
+.drive-checks { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.row { display: flex; gap: 8px; margin: 10px 0; }
+.row .inp { flex: 1; }
+.engine-state { padding: 8px 10px; margin: 10px 0; background: #111315; border-left: 2px solid #d8ab5a; color: #d8c39a; font-size: 10.5px; border-radius: 2px; }
+.engine-state.ok { border-left-color: #62ddb4; color: #8ff0cd; }
+.log { max-height: 90px; overflow: auto; color: #8a9a94; font-size: 9px; white-space: pre-wrap; }
+
+/* ---------------------------------------------------------- 迷你条 / 提示 */
+.mini-bar {
+  display: none; position: fixed; right: 24px; bottom: 24px; z-index: 50;
+  width: 460px; height: 54px; border-radius: 5px; align-items: center; gap: 8px; padding: 0 12px;
+  background: linear-gradient(180deg, #3b3e43, #1c1e21);
+  border: 1px solid #5b5e63; box-shadow: 0 10px 30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.18);
+}
+body.mini .mini-bar { display: flex; }
+body.mini .deck, body.mini .drawer, body.mini .hint-bar { display: none; }
+body.mini.top .mini-bar { top: 16px; bottom: auto; }
+.mini-led { width: 7px; height: 7px; border-radius: 50%; background: #63e6b6; box-shadow: 0 0 8px #4fe0aa; flex: none; }
+.mini-title { flex: 1; font-size: 12px; color: #d6d9de; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-time { font-family: Consolas, monospace; font-size: 12px; color: #7ee6c0; }
+.mini-btn { background: #2c2f33; border: 1px solid #151619; border-top-color: #62656a; color: #cfd2d7; border-radius: 3px; height: 28px; min-width: 34px; font-size: 10px; }
+.mini-btn:hover { color: #7ee6c0; }
+.mini-btn.restore { min-width: 54px; }
+.toast {
+  position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 20px);
+  background: rgba(14,18,17,.95); border: 1px solid #4d8d77; color: #a8f0d4;
+  padding: 10px 18px; border-radius: 4px; font-size: 12px; letter-spacing: .5px;
+  opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 90;
+  box-shadow: 0 8px 24px rgba(0,0,0,.7); max-width: 720px; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.hint-bar { text-align: center; margin-top: 12px; font-size: 11px; color: #92969c; letter-spacing: .6px; }
+.hint-bar span { color: #79b6a2; }
+
+/* ---------------------------------------------------------- 状态 */
+.power-off .deck { filter: brightness(.5) saturate(.45); }
+.power-off .key, .power-off .knob { pointer-events: none; }
+.compact .deck-main { grid-template-columns: 92px minmax(0, 1fr) 126px; }
+.compact .col-cassette { display: none; }
+.compact .brand { height: 20px; margin-bottom: 12px; }
+.compact .brand-word { font-size: 17px; letter-spacing: 2.2px; }
+.compact .lcd { padding-top: 12px; }
+.compact .meter-area { height: 82px; }
+
+/* ---------------------------------------------------------- 右键菜单 / 解码链路 */
+.ctx-menu {
+  position: fixed; display: none; z-index: 80; min-width: 196px; padding: 5px;
+  background: linear-gradient(180deg, #3b3e43, #242629);
+  border: 1px solid #5b5e63; border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.15);
+}
+.ctx-menu.open { display: block; }
+.ctx-title {
+  font-size: 10px; color: #8ff0cd; padding: 6px 9px 8px; margin-bottom: 4px;
+  border-bottom: 1px solid #4a4d52; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 250px;
+}
+.ctx-menu button {
+  display: block; width: 100%; text-align: left; background: none; border: none;
+  color: #d3d6db; font-size: 11px; padding: 7px 10px; border-radius: 2px;
+}
+.ctx-menu button:hover { background: rgba(110,220,185,.16); color: #8ff0cd; }
+.lib-row.selected { outline: 1px solid rgba(126,230,192,.45); background: rgba(110,220,185,.07); }
+.chain-info {
+  font-family: Consolas, "Courier New", monospace; font-size: 10px; line-height: 1.6;
+  color: #9fc9bb; background: #111315; border-left: 2px solid #4d8d77;
+  padding: 8px 10px; border-radius: 2px; white-space: pre-line; margin-bottom: 8px;
+}
+.lcd-spec { white-space: pre-line; line-height: 1.3; min-width: 150px; }
+.lcd-info { height: 26px; }
